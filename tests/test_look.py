@@ -225,6 +225,46 @@ class AnchorTest(unittest.TestCase):
             self.assertIn(word, out)
         self.assertIn("Spotlight", out)
 
+    def test_herdr_0121_code_patches_the_same(self) -> None:
+        # Herdr 0.1.21 draws the tile letter with spaceAvatar() and puts p.name first in the pane name.
+        home = EXAMPLES / "herdr-home/mods"
+        spaces = (home / "spaces/main.js").read_text().replace(st.SPACES_TILE, st.SPACES_TILE_0121)
+        picker = (home / "picker/main.js").read_text().replace(st.PICKER_TILE, st.PICKER_TILE_0121)
+        pane = (home / "pane/main.js").read_text().replace(pane_head.UPSTREAM_NAME, pane_head.UPSTREAM_NAME_0121)
+        self.assertNotIn(st.SPACES_TILE, spaces)
+        start = len(st._FROM)
+        self.assertIn(".when(!tree, el => el.child(ormusTile(w, fill)))", st.patch_spaces(spaces, ""))
+        self.assertIn(".child(ormusTile(r.w, spaceColor(t, r.w)))", st.patch_picker(picker, ""))
+        self.assertIn("const name = own || p.name || ((p.program?.agent", pane_head.patch_pane(pane))
+        self.assertEqual(st._FROM[start:], ["0.1.21"] * 3)
+        self.assertEqual(st.matched_from(start), "0.1.21")
+
+    def test_herdr_0115_code_still_patches(self) -> None:
+        home = EXAMPLES / "herdr-home/mods"
+        start = len(st._FROM)
+        st.patch_spaces((home / "spaces/main.js").read_text(), "")
+        out = pane_head.patch_pane((home / "pane/main.js").read_text())
+        self.assertIn("const name = own || ((p.program?.agent", out)
+        self.assertEqual(st.matched_from(start), "0.1.15")
+        self.assertIsNone(st.matched_from(len(st._FROM)))
+
+    def test_edit_any_stops_when_no_form_fits(self) -> None:
+        with self.assertRaises(SystemExit) as e:
+            st.edit_any("nothing here", (("0.1.15", "a1"), ("0.1.21", "a2")), "b", "the test anchor")
+        self.assertIn("the Herdr anchor for the test anchor is gone or not unique", str(e.exception))
+
+    def test_the_mods_say_which_herdr_they_came_from(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp) / "herdr-home"
+            shutil.copytree(EXAMPLES / "herdr-home", home)
+            spaces = home / "mods/spaces/main.js"
+            spaces.write_text(spaces.read_text().replace(st.SPACES_TILE, st.SPACES_TILE_0121))
+            config = ol.load_config(str(EXAMPLES / "spaces.json"))
+            files, _ = ol.build(config, home)
+        self.assertIn(b"(herdr-app 0.1.21,", files["mods/ormus-spaces/main.js"])
+        self.assertEqual(json.loads(files["mods/ormus-spaces/mod.json"])["cloned_from"]["version"], "0.1.21")
+        self.assertIn(b"(herdr-app 0.1.15,", files["mods/ormus-picker/main.js"])
+
     def test_edit_refuses_an_anchor_that_is_not_unique(self) -> None:
         with self.assertRaises(SystemExit):
             st.edit("aa", "a", "b", "the test anchor")

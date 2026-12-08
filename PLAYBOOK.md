@@ -177,7 +177,12 @@ named in the message (`~/.config/herdr-app/mods/spaces/main.js`, `picker` or
 `pane`), find the line that now does the same thing, copy it into the
 anchor, run `python3 -m unittest discover -s tests`, and run `check` again.
 The stand-ins in `examples/herdr-home/mods/` must carry the new line too, or
-a test says so.
+a test says so. An anchor Herdr has written more than one way is a list of
+(Herdr version, line) pairs (`SPACES_TILES` and `PICKER_TILES` in
+`src/space_tiles.py`, `UPSTREAM_NAMES` in `src/pane_head.py`): add the new
+line with the version that wrote it, and keep the old one, so people on an
+older Herdr can still install. The patched mods name the newest version that
+matched in their first line and in `cloned_from`.
 
 ## Done when
 

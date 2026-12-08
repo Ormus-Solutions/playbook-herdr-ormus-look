@@ -204,14 +204,16 @@ def build(config: Config, home: Path) -> tuple[dict[str, bytes], dict[str, int]]
     }
     for upstream, ours in PATCHED.items():
         main_js, mod_json = read_upstream(home, upstream)
+        start = len(space_tiles._FROM)
         patched, counts[upstream] = space_tiles.counted(patchers[upstream], main_js)
+        version = space_tiles.matched_from(start) or HERDR_VERSION  # the Herdr release this copy's code matches
         header = (
-            f"// Modified from Herdr's `{upstream}` mod (herdr-app {HERDR_VERSION}, Apache License 2.0, "
+            f"// Modified from Herdr's `{upstream}` mod (herdr-app {version}, Apache License 2.0, "
             "https://herdr.dev)\n// by playbook-herdr-ormus-look. See NOTICE.\n"
         )
         files[f"mods/{ours}/main.js"] = (header + patched).encode("utf-8")
         files[f"mods/{ours}/mod.json"] = space_tiles.mod_json(
-            mod_json, upstream, TITLES[upstream], HERDR_VERSION
+            mod_json, upstream, TITLES[upstream], version
         ).encode("utf-8")
     files["mods/ormus-needs/tiles.js"] = space_tiles.needs_tiles_js(shared_js).encode("utf-8")
     for entry in config.spaces.values():
