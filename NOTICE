@@ -23,7 +23,8 @@ What is derived, and Changes made to it
    repo. The install builds them in your Herdr home from your own copies of
    Herdr's `spaces`, `picker` and `pane` mods, with anchored edits
    (src/space_tiles.py and src/pane_head.py). The anchors are the few lines of
-   Herdr's code, copied from 0.1.15, that the edits look for. Changes: a logo
+   Herdr's code, copied from 0.1.15 and, where 0.1.21 changed them, from
+   0.1.21, that the edits look for. Changes: a logo
    or accent tile per space, a name per pane, a Spotlight button, an Overview
    window.
 4. themes/*.json follow the theme format of Herdr and carry its color names;

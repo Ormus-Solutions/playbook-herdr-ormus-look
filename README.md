@@ -32,7 +32,7 @@ People who run several agents in the Herdr desktop app and want to see their sta
 |---|---|---|
 | Python | 3.11 or newer | `python3 --version` |
 | git | any recent version | `git --version` |
-| [Herdr](https://herdr.dev) desktop app | 0.1.15 (its mods are where the anchors come from); a newer one works while `check` says the patch fits | `command -v herdr-app` |
+| [Herdr](https://herdr.dev) desktop app | 0.1.15 to 0.1.21 (its mods are where the anchors come from); a newer one works while `check` says the patch fits | `command -v herdr-app` |
 | A Herdr home with Herdr's own mods | written by the desktop app on every start | `ls ~/.config/herdr-app/mods/spaces/main.js` |
 | herdr-core `hc` | the one that comes with the app; Needs you and Search read terminals with `hc read` | `command -v hc` |
 | JetBrains Mono (font) | any; the layout names it for terminals, and it is not included | Linux: `fc-list \| grep -i "JetBrains Mono"` |
@@ -42,7 +42,7 @@ Inter and Cormorant Garamond are included (SIL Open Font License 1.1, notices ne
 
 ### Which systems it works on
 
-- **Linux: this is what is verified.** On Linux the installer, the test suite and the demo pass (measured on Linux x86_64). I also built the three patched mods from Herdr 0.1.15's own `spaces`, `picker` and `pane` mods and every installed mod parses as JavaScript (measured with `node --check`). I could not start `herdr-app` on the machine where this was packaged, so `herdr-app check` and the window itself were not run there; PLAYBOOK.md has you run `herdr-app check` on each mod before you switch.
+- **Linux: this is what is verified.** On Linux the installer, the test suite and the demo pass (measured on Linux x86_64). I also built the three patched mods from Herdr 0.1.15's own `spaces`, `picker` and `pane` mods and every installed mod parses as JavaScript (measured with `node --check`). I could not start `herdr-app` on the machine where this was packaged, so `herdr-app check` and the window itself were not run there; PLAYBOOK.md has you run `herdr-app check` on each mod before you switch. Later, on Herdr 0.1.21 (Linux x86_64), the install was run in a fresh Herdr home: `check` fit, `herdr-app check` passed on all seven `ormus-*` mods, the window switched to the look with no new error, the picker opened with its tiles, and `undo` removed every file it wrote.
 - **macOS: expected to work, untested.** The chrome mod has a macOS branch (traffic lights) and the installer is plain Python with no system calls. I do not know where the desktop app keeps its home on macOS, so I did not hard-code a guess: pass `--home` or set `HERDR_APP_HOME`. The keys are `ctrl-shift-...`; Herdr uses `cmd-p` for its own picker on macOS.
 - **Windows: not tested, not claimed.**
 - The terminal app `herdr` has no mods: it cannot show any of this.

@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 0.1.2
+
+- Installs on Herdr 0.1.21. That release draws a space's tile letter with
+  `spaceAvatar()` and puts a pane's own name first, so three anchors no longer
+  matched and `install` stopped. Each of those anchors now accepts the 0.1.15
+  and the 0.1.21 line, and the patched mods say which Herdr their code came
+  from. Checked in a fresh Herdr 0.1.21 home: install, `herdr-app check` on
+  every `ormus-*` mod, the switch to the look, and `undo`.
+
 ## 0.1.1
 
 - `undo` reverses only what `install` changed in `keys.json` and `programs.json`,

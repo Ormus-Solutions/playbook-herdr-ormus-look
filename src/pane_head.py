@@ -30,7 +30,7 @@ build instead of shipping a broken mod.
 
 from __future__ import annotations
 
-from space_tiles import edit
+from space_tiles import edit, edit_any
 
 LABEL = "ormus.title"
 SPOT_LABEL = "ormus.spotlight"
@@ -194,6 +194,9 @@ UPSTREAM_NAME = (
     "const name = ((p.program?.agent || p.program?.shell) && p.program.name) "
     '|| p.title || p.program?.name || "shell";'
 )
+# Herdr 0.1.21 puts the pane's own name (p.name) first; the Ormus name still comes before it.
+UPSTREAM_NAME_0121 = UPSTREAM_NAME.replace("const name = ", "const name = p.name || ")
+UPSTREAM_NAMES = (("0.1.15", UPSTREAM_NAME), ("0.1.21", UPSTREAM_NAME_0121))
 
 
 HEAD_COMMENT = (
@@ -250,11 +253,11 @@ def patch_pane(src: str) -> str:
         "    const p = this.me();\n",
         "the render start",
     )
-    s = edit(
+    s = edit_any(
         s,
-        UPSTREAM_NAME,
-        "const own = ormusName(p);\n    const spot = ormusSpot(p);\n    const name = own || "
-        + UPSTREAM_NAME.removeprefix("const name = "),
+        UPSTREAM_NAMES,
+        lambda old: "const own = ormusName(p);\n    const spot = ormusSpot(p);\n    const name = own || "
+        + old.removeprefix("const name = "),
         "the pane name",
     )
     s = edit(
